@@ -231,6 +231,12 @@
   width: var(--arts-hs-panel-width, 100cqw);
 }
 
+// As wide as its content while horizontal, the Fit Content switch's twin; stacked it fills the
+// section like every panel.
+:where(.arts-hs__track > .arts-hs__panel_fit) {
+  width: var(--arts-hs-panel-width, max-content);
+}
+
 @keyframes arts-hs-slide {
   from {
     transform: translateX(0);

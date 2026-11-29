@@ -195,7 +195,7 @@ app.unmount(old)  // before swapping content out (AJAX); app.unmount() releases 
 app.destroy()     // terminal: e.g. in import.meta.hot.dispose
 ```
 
-- **Panels** default to one stage width (`100cqw`) at zero specificity — any width you set wins. Add `arts-hs_touch-vertical` to the wrapper to stack on touch devices.
+- **Panels** default to one stage width (`100cqw`) at zero specificity — any width you set wins; `arts-hs__panel_fit` makes a panel as wide as its content while horizontal (Fit Content). Add `arts-hs_touch-vertical` to the wrapper to stack on touch devices.
 - **RTL** follows `dir="rtl"` on any ancestor.
 - **Browsers without scroll-driven animations** need the shared polyfill's loader (`@arts/scroll-timeline-polyfill/loader.js`) in the page before `mount()`: set `window.__artsScrollTimelinePolyfillSrc` to the URL of its `scroll-timeline.js`, then load the loader once. Without it those browsers keep the stacked layout. Put `data-aphrodite` on the stylesheet `<link>` when you can — the polyfill's CSS layer then skips it, as it does under WordPress.
 
