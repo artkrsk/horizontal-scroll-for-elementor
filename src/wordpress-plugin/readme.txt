@@ -138,6 +138,9 @@ Yes. The section publishes a small stable surface: a named CSS scroll timeline, 
 
 == Changelog ==
 
+= 1.6.0 =
+* added: for theme developers – panels in sections built outside Elementor can use the arts-hs__panel_fit class to be as wide as their content while the section scrolls sideways and fill the section once stacked.
+
 = 1.5.2 – November 21, 2026 =
 * improved: pressing Tab to a link or button inside a pinned section now scrolls the page so the focused control comes on stage, instead of leaving it out of sight.
 * improved: confirmed compatibility with WordPress 7.2.
