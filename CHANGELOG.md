@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 – December 1, 2026
+
+* improved: developers using the library outside WordPress get an engine that no longer looks for Elementor; the plugin now tells it when a page is open in the editor.
+
 ## 1.6.0 – November 29, 2026
 
 * added: for theme developers – panels in sections built outside Elementor can use the arts-hs__panel_fit class to be as wide as their content while the section scrolls sideways and fill the section once stacked.
