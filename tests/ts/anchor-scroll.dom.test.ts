@@ -43,12 +43,16 @@ const measured = (over: Parameters<typeof section>[0] = {}) => {
 
 // Installed once, as on a real page: the capture-phase click listener is
 // attached at bundle evaluation, long before any section boots.
+/** The host's editor check, as the boot hands it in; a test flips it. */
+let editMode = false
+
 beforeAll(() => {
-  installAnchorScroll(new AbortController().signal)
+  installAnchorScroll(new AbortController().signal, () => editMode)
 })
 
 beforeEach(() => {
   document.body.innerHTML = ''
+  editMode = false
 })
 
 describe('computeTargetScrollY', () => {
@@ -582,7 +586,7 @@ describe('the click path', () => {
   })
 
   it('stands down inside the editor preview', () => {
-    vi.stubGlobal('elementorFrontend', { isEditMode: () => true })
+    editMode = true
     measured()
 
     expect(click(linkTo('#two')).defaultPrevented).toBe(false)
@@ -614,7 +618,7 @@ describe('the page-load correction', () => {
   afterEach(() => lifetime.abort())
 
   /** What the host runs once its page is up (the Elementor boot: every frontend init). */
-  const frontendInit = () => initLoadCorrection(lifetime.signal)
+  const frontendInit = () => initLoadCorrection(lifetime.signal, () => editMode)
 
   it('corrects the browser landing instantly', () => {
     // The browser has already scrolled to the section top by now — every panel
@@ -654,7 +658,7 @@ describe('the page-load correction', () => {
   })
 
   it('stands down inside the editor preview', () => {
-    vi.stubGlobal('elementorFrontend', { isEditMode: () => true })
+    editMode = true
     measured()
     history.replaceState(null, '', '#two')
 

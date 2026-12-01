@@ -32,15 +32,6 @@ export const distanceOf = (wrapper: HTMLElement, track: HTMLElement): number =>
 export const pinWindowOf = (wrapper: HTMLElement, track: HTMLElement): number =>
   wrapper.offsetHeight - track.offsetHeight
 
-// The frontend bundle also runs inside the editor's preview iframe, where
-// canvas scroll actors are the editor's own territory. Read through a local
-// cast: this module is part of the standalone package, which never sees the
-// producer's Elementor globals — outside Elementor this is simply false.
-export const isEditMode = (): boolean =>
-  (
-    window as { elementorFrontend?: { isEditMode?: () => boolean } }
-  ).elementorFrontend?.isEditMode?.() === true
-
 /** Percent-decodes as the browser's fragment lookup does: a malformed escape
     (`#100%`, a CSS ID with a stray `%`) stays as written instead of throwing. */
 const decodeHash = (hash: string): string =>

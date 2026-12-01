@@ -10,7 +10,6 @@ import { type IHorizontalScrollRange, READY_EVENT, VAR_DISTANCE } from './contra
 import { clamp01, computeInsetStart, layoutDocTop, layoutOffsetLeftWithin } from './geometry'
 import {
   distanceOf,
-  isEditMode,
   isInverted,
   isScrubbing,
   pinWindowOf,
@@ -24,7 +23,8 @@ import { isHTMLElement } from './utils/isHTMLElement'
 // No deep-link scrolling inside the editor's preview iframe: canvas scroll
 // actors are the editor's own territory, and scroll-to-panel was deliberately
 // descoped after losing a long fight with the editor's stacked scroll actors.
-// Both entry points below gate on isEditMode().
+// Both entry points below gate on the host's isEditMode; without one the page
+// is never a canvas.
 
 // measure() writes a plain px value; render() prints a cqw-based calc
 // ESTIMATE on the same inline property as the no-JS fallback — so "non-empty"
@@ -212,11 +212,11 @@ const resolveTop = (hash: string): number | null => {
   return target ? getScrollTop(target) : null
 }
 
-const handleClick = (event: MouseEvent): void => {
+const handleClick = (event: MouseEvent, isEditMode?: () => boolean): void => {
   // Another script already took the click — a smooth-scroll library landing
   // the panel through its own engine (a native scroll here would be
   // overwritten by its running animation), a menu, a tab.
-  if (event.defaultPrevented || isEditMode()) {
+  if (event.defaultPrevented || isEditMode?.()) {
     return
   }
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -289,8 +289,8 @@ const armLoadRepass = (signal: AbortSignal): void => {
 // section has measured — arts-hs:ready is the same signal the integration
 // contract points consumers at. The host decides when a page has loaded: the
 // app runs this once at init, the Elementor boot on every frontend init.
-export const initLoadCorrection = (signal: AbortSignal): void => {
-  if (signal.aborted || isEditMode()) {
+export const initLoadCorrection = (signal: AbortSignal, isEditMode?: () => boolean): void => {
+  if (signal.aborted || isEditMode?.()) {
     return
   }
   const ctx = resolveContext(location.hash)
@@ -308,6 +308,9 @@ export const initLoadCorrection = (signal: AbortSignal): void => {
   }
 }
 
-export const installAnchorScroll = (signal: AbortSignal): void => {
-  document.addEventListener('click', handleClick, { capture: true, signal })
+export const installAnchorScroll = (signal: AbortSignal, isEditMode?: () => boolean): void => {
+  document.addEventListener('click', (event) => handleClick(event, isEditMode), {
+    capture: true,
+    signal
+  })
 }

@@ -24,6 +24,14 @@ import { nth, observerSpy, section } from './support'
  */
 const ACTIVE = 'elementor-item-active'
 
+/** The host's editor check, as the boot hands it in; a test flips it. */
+let editMode = false
+const isEditMode = () => editMode
+
+beforeEach(() => {
+  editMode = false
+})
+
 const menu = (hrefs: string[]): HTMLAnchorElement[] => {
   const nav = document.createElement('nav')
   nav.className = 'elementor-nav-menu--main'
@@ -250,7 +258,7 @@ describe('the installed spy', () => {
   let menuWrites: ReturnType<typeof observerSpy>['spy']
 
   beforeAll(() => {
-    installScrollspy()
+    installScrollspy(isEditMode)
   })
 
   /** Boot the spy against fresh observer fakes for this test. */
@@ -400,7 +408,7 @@ describe('the installed spy', () => {
   })
 
   it('stands down inside the editor preview', () => {
-    vi.stubGlobal('elementorFrontend', { isEditMode: () => true })
+    editMode = true
     panelSection()
     menu(['#one'])
 
@@ -469,7 +477,7 @@ describe('requestScrollspyRescan', () => {
     vi.stubGlobal('IntersectionObserver', intersection.Fake)
     vi.stubGlobal('MutationObserver', mutation.Fake)
 
-    requestScrollspyRescan()
+    requestScrollspyRescan(isEditMode)
     expect(intersection.spy.constructed).toBe(0)
 
     await Promise.resolve()
@@ -485,9 +493,9 @@ describe('requestScrollspyRescan', () => {
     vi.stubGlobal('IntersectionObserver', intersection.Fake)
     vi.stubGlobal('MutationObserver', mutation.Fake)
 
-    requestScrollspyRescan()
-    requestScrollspyRescan()
-    requestScrollspyRescan()
+    requestScrollspyRescan(isEditMode)
+    requestScrollspyRescan(isEditMode)
+    requestScrollspyRescan(isEditMode)
     await Promise.resolve()
 
     expect(intersection.spy.constructed).toBe(1)
@@ -509,7 +517,7 @@ describe('when Elementor started before the bundle loaded', () => {
     vi.resetModules()
     const fresh = await import('@ts/scrollspy')
 
-    fresh.installScrollspy()
+    fresh.installScrollspy(isEditMode)
 
     expect(intersection.spy.observed).toEqual(panels)
     vi.unstubAllGlobals()
