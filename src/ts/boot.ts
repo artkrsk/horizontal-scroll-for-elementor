@@ -11,9 +11,13 @@ import { installMotionFx } from './motion-fx-compat'
 import { installScrollspy, requestScrollspyRescan } from './scrollspy'
 import { onElementorFrontendInit } from './utils/onElementorFrontendInit'
 
+// The host's answer to "is this the editor canvas", asked at the moment each
+// scroll actor needs it. The package root reads no Elementor global itself.
+const isEditMode = (): boolean => window.elementorFrontend?.isEditMode?.() === true
+
 // Deep links are corrected on every Elementor frontend init, not once: PJAX
 // themes re-run init() per transition and land on the new page's hash there.
-const app = createHorizontalScrollApp({ deepLink: false })
+const app = createHorizontalScrollApp({ deepLink: false, isEditMode })
 
 // Order matches the import-evaluation order these installs replaced, and all
 // of it runs before the element_ready hook below: anchor-scroll's capture-phase
@@ -21,8 +25,8 @@ const app = createHorizontalScrollApp({ deepLink: false })
 app.init()
 // Deprecated alias, same object — 1.4.x published the service under this name.
 window.ARTS_HS = app
-onElementorFrontendInit(() => initLoadCorrection(app.signal))
-installScrollspy()
+onElementorFrontendInit(() => initLoadCorrection(app.signal, isEditMode))
+installScrollspy(isEditMode)
 installMotionFx()
 
 // Elementor rebuilds its hooks object on every init(); an action added to one
@@ -47,7 +51,7 @@ onElementorFrontendInit(() => {
       : el.querySelector<HTMLElement>(WRAPPER_SELECTOR)
     if (wrapper) {
       app.mount(wrapper)
-      requestScrollspyRescan()
+      requestScrollspyRescan(isEditMode)
       inspectSection(wrapper)
     }
   })

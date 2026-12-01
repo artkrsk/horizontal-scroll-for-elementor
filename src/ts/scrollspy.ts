@@ -19,7 +19,6 @@
 //
 // No scroll listeners, nothing per frame.
 import {
-  isEditMode,
   isScrubbing,
   resolveHashTarget,
   resolvePanel,
@@ -114,7 +113,7 @@ export const collectGroups = (): {
 let pointObserver: IntersectionObserver | null = null
 let reassert: MutationObserver | null = null
 
-const setup = (): void => {
+const setup = (isEditMode: () => boolean): void => {
   pointObserver?.disconnect()
   reassert?.disconnect()
   pointObserver = null
@@ -165,8 +164,8 @@ const setup = (): void => {
   }
 }
 
-export const installScrollspy = (): void => {
-  onElementorFrontendInit(setup)
+export const installScrollspy = (isEditMode: () => boolean): void => {
+  onElementorFrontendInit(() => setup(isEditMode))
 }
 
 // A page can mount several horizontal-scroll widgets in one synchronous
@@ -178,13 +177,13 @@ export const installScrollspy = (): void => {
 // load.
 let rescanQueued = false
 
-export const requestScrollspyRescan = (): void => {
+export const requestScrollspyRescan = (isEditMode: () => boolean): void => {
   if (rescanQueued) {
     return
   }
   rescanQueued = true
   queueMicrotask(() => {
     rescanQueued = false
-    setup()
+    setup(isEditMode)
   })
 }

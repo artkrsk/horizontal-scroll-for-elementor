@@ -136,9 +136,14 @@ void stageTop
   it('imports the root without a browser, and constructs an app that touches nothing', async () => {
     const result = await bundle(packageName)
     const code = result.outputFiles[0]?.text ?? ''
-    // isEditMode()'s guarded read of elementorFrontend is fine — it answers
-    // false outside Elementor. The Pro and frontend-init adapters are not.
-    expect(code).not.toMatch(/elementorModules|elementor-pro\/motion-fx|elementor\/frontend\/init/)
+    // The editor check is the host's to supply; the root graph reads no Elementor global.
+    const graph = Object.keys(result.metafile.inputs).filter((path) => path !== '<stdin>')
+    expect(
+      graph.filter((path) => readFileSync(path, 'utf8').includes('elementorFrontend'))
+    ).toEqual([])
+    expect(code).not.toMatch(
+      /elementorFrontend|elementorModules|elementor-pro\/motion-fx|elementor\/frontend\/init/
+    )
 
     // No window, no document, no CSS: evaluation alone must not reach for any.
     const bare: Record<string, unknown> = {}

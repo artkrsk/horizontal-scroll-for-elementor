@@ -24,6 +24,8 @@ export interface IHorizontalScrollAppOptions {
    * every Elementor frontend init instead.
    */
   deepLink?: boolean
+  /** Whether the page is an editor canvas, asked as anchor, deep-link and focus scrolling act; absent means never. */
+  isEditMode?: () => boolean
 }
 
 export interface IHorizontalScrollApp extends IArtsHorizontalScrollGlobal {
@@ -76,10 +78,10 @@ export const createHorizontalScrollApp = (
       }
       initialized = true
       host().artsHorizontalScroll = app
-      installAnchorScroll(lifetime.signal)
-      installFocusScroll(lifetime.signal)
+      installAnchorScroll(lifetime.signal, options.isEditMode)
+      installFocusScroll(lifetime.signal, options.isEditMode)
       if (options.deepLink !== false) {
-        whenParsed(() => initLoadCorrection(lifetime.signal), lifetime.signal)
+        whenParsed(() => initLoadCorrection(lifetime.signal, options.isEditMode), lifetime.signal)
       }
     },
     mount(root = document) {

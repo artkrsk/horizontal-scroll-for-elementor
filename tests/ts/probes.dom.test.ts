@@ -2,7 +2,6 @@
 
 import {
   distanceOf,
-  isEditMode,
   isInverted,
   isScrubbing,
   pinWindowOf,
@@ -11,7 +10,7 @@ import {
   resolveTrack,
   resolveWrapper
 } from '@ts/probes'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import { nth, section, setGeometry } from './support'
 
 /**
@@ -171,23 +170,5 @@ describe('pinWindowOf', () => {
     const { wrapper, track } = section({ runwayHeight: 3000, trackHeight: 800 })
 
     expect(pinWindowOf(wrapper, track)).toBe(2200)
-  })
-})
-
-describe('isEditMode', () => {
-  it('is false when Elementor frontend is absent', () => {
-    expect(isEditMode()).toBe(false)
-  })
-
-  it('is false on a published page', () => {
-    vi.stubGlobal('elementorFrontend', { isEditMode: () => false })
-
-    expect(isEditMode()).toBe(false)
-  })
-
-  it('is true inside the editor preview', () => {
-    vi.stubGlobal('elementorFrontend', { isEditMode: () => true })
-
-    expect(isEditMode()).toBe(true)
   })
 })

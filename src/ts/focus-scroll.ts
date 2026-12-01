@@ -7,7 +7,7 @@
 import { getScrollRange } from './anchor-scroll'
 import type { IHorizontalScrollRange } from './contract'
 import { clamp01 } from './geometry'
-import { isEditMode, resolveWrapper } from './probes'
+import { resolveWrapper } from './probes'
 import { isHTMLElement } from './utils/isHTMLElement'
 
 /** Subpixel slack, in px: a control flush with a stage edge is on stage. */
@@ -37,7 +37,7 @@ const placeOnStage = (stage: DOMRect, box: DOMRect, range: IHorizontalScrollRang
   return range.engage + clamp01(progress) * span
 }
 
-export const installFocusScroll = (signal: AbortSignal): void => {
+export const installFocusScroll = (signal: AbortSignal, isEditMode?: () => boolean): void => {
   // Whether a scroll of ours is still on its way. Only the browser can say when
   // it has ended — the main thread sees a compositor-driven flight late and in
   // steps (Gecko: the same scrollY over consecutive frames mid-flight), and a
@@ -85,7 +85,7 @@ export const installFocusScroll = (signal: AbortSignal): void => {
     (event) => {
       const target = event.target
       // Canvas scrolling is the editor's own territory (see anchor-scroll).
-      if (isEditMode() || !isHTMLElement(target)) {
+      if (isEditMode?.() || !isHTMLElement(target)) {
         return
       }
       const wrapper = resolveWrapper(target)

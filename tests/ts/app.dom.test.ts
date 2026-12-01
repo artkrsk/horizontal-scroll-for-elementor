@@ -107,7 +107,7 @@ describe('init', () => {
     app.init()
 
     expect(mocks.installAnchorScroll).toHaveBeenCalledTimes(1)
-    expect(mocks.installAnchorScroll).toHaveBeenCalledWith(app.signal)
+    expect(mocks.installAnchorScroll).toHaveBeenCalledWith(app.signal, undefined)
   })
 
   it('scopes keyboard-focus handling to the app lifetime, once', () => {
@@ -117,7 +117,7 @@ describe('init', () => {
     app.init()
 
     expect(mocks.installFocusScroll).toHaveBeenCalledTimes(1)
-    expect(mocks.installFocusScroll).toHaveBeenCalledWith(app.signal)
+    expect(mocks.installFocusScroll).toHaveBeenCalledWith(app.signal, undefined)
   })
 
   it('corrects a deep link straight away on a parsed document', () => {
@@ -125,7 +125,7 @@ describe('init', () => {
 
     app.init()
 
-    expect(mocks.initLoadCorrection).toHaveBeenCalledWith(app.signal)
+    expect(mocks.initLoadCorrection).toHaveBeenCalledWith(app.signal, undefined)
   })
 
   it('waits for the markup when the document is still loading', () => {

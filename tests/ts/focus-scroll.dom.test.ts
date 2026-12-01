@@ -17,6 +17,8 @@ import { nth, section, setGeometry, setRect } from './support'
 let frames: FrameRequestCallback[]
 let scrollTo: ReturnType<typeof vi.fn>
 let lifetime: AbortController
+/** The host's editor check, as the boot hands it in; a test flips it. */
+let editMode: boolean
 
 /** One frame passes: every callback queued so far runs, and what those queue waits for the next. */
 const frame = (): void => {
@@ -108,7 +110,8 @@ beforeEach(() => {
   vi.stubGlobal('scrollTo', scrollTo)
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => frames.push(callback))
   at(1000)
-  installFocusScroll(lifetime.signal)
+  editMode = false
+  installFocusScroll(lifetime.signal, () => editMode)
 })
 
 afterEach(() => {
@@ -462,7 +465,7 @@ describe('what it leaves to the browser', () => {
 
   it('stands down inside the editor canvas', () => {
     const { track } = measured()
-    vi.stubGlobal('elementorFrontend', { isEditMode: () => true })
+    editMode = true
 
     tabTo(control(track, 1400))
 

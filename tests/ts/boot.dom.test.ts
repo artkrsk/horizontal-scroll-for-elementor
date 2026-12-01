@@ -191,7 +191,23 @@ describe('deep-link correction', () => {
 
     // PJAX themes re-run init() per transition and land on the new page's hash.
     expect(mocks.initLoadCorrection).toHaveBeenCalledTimes(2)
-    expect(mocks.initLoadCorrection).toHaveBeenCalledWith(window.artsHorizontalScroll?.signal)
+    expect(mocks.initLoadCorrection).toHaveBeenCalledWith(
+      window.artsHorizontalScroll?.signal,
+      expect.any(Function)
+    )
+  })
+
+  it('hands the engine an editor check that asks Elementor', async () => {
+    await load()
+    elementorInit()
+    const isEditMode = mocks.initLoadCorrection.mock.calls[0]?.[1] as () => boolean
+
+    vi.stubGlobal('elementorFrontend', undefined)
+    expect(isEditMode()).toBe(false)
+    vi.stubGlobal('elementorFrontend', { isEditMode: () => false })
+    expect(isEditMode()).toBe(false)
+    vi.stubGlobal('elementorFrontend', { isEditMode: () => true })
+    expect(isEditMode()).toBe(true)
   })
 
   it('runs straight away when Elementor started before the bundle loaded', async () => {
