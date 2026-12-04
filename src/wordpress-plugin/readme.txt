@@ -18,7 +18,7 @@ One widget that adds a pinned horizontal scroll section to Elementor: the sectio
 
 = ✅ Used in Velum theme =
 
-Velum, my portfolio theme for architects and studios, builds its horizontal scroll page with this plugin. [Open it in the Velum demo](https://artemsemkin.com/preview/themes/velum/?at=/horizontal-scroll/&utm_source=wordpress.org&utm_medium=referral&utm_campaign=horizontal-scroll-for-elementor) to see it on a real site.
+Velum, my portfolio theme for architects and studios, builds its horizontal scroll page with this plugin. [Open it in the Velum demo](https://artemsemkin.com/preview/themes/velum/?at=wp/horizontal-scroll/&utm_source=wordpress.org&utm_medium=referral&utm_campaign=horizontal-scroll-for-elementor) to see it on a real site.
 
 = Free-form panels =
 
