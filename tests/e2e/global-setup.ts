@@ -34,6 +34,11 @@ const wp = (command: string): string =>
   }).toString()
 
 export default function globalSetup(): void {
+  // wp-env activates .wp-env.json's plugins one `wp plugin activate` after another, and WP-CLI 3
+  // loads wp-admin for each: Elementor's getting-started redirect, armed by its own activation,
+  // ends the next call with exit 0 before this plugin is activated. The redirect fires once.
+  wp('wp plugin activate horizontal-scroll-for-elementor')
+
   // The specs address the demo page by its pretty permalink (/ahs-demo/).
   wp("wp rewrite structure '/%postname%/' --hard")
   wp('wp rewrite flush')
