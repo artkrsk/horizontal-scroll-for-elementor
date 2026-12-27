@@ -47,9 +47,10 @@ The [plugin page on artemsemkin.com](https://artemsemkin.com/plugins/horizontal-
 == Installation ==
 
 1. Install and activate the plugin. The free Elementor plugin is the only requirement.
-2. IMPORTANT: Activate "Nested Elements" under Elementor → Settings → Features.
-3. Edit a page with Elementor.
-4. Find the "Horizontal Scroll" widget under Layout in the widget panel and drop it on the page.
+2. Edit a page with Elementor.
+3. Find the "Horizontal Scroll" widget under Layout in the widget panel and drop it on the page.
+
+If the widget isn't there, Elementor's Nested Elements feature is off on your site. The plugin then shows a notice in the WordPress dashboard: click "Activate Nested Elements" in it.
 
 == Frequently Asked Questions ==
 
