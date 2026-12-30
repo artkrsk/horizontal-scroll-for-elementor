@@ -12,11 +12,6 @@
       "description": "instantiator 2.x declares php ^8.4 and uses typed class constants. The canary installs the dev tree on the host at 8.4 but runs PHPUnit in-container down to 8.2, where it fatals on the first createMock(). See 5e5c0ff.",
       "matchPackageNames": ["doctrine/instantiator"],
       "allowedVersions": "<2"
-    },
-    {
-      "description": "Tightened to match the fleet-wide cap in artkrsk/renovate-config: PR #24 proved wp-phpunit/wp-phpunit 7.1.1 and yoast/phpunit-polyfills 4.0.0 do NOT support PHPUnit 11 (parseTestMethodAnnotations() removed; MockObject's method()/expects() signature changed). 9.x is the real ceiling until a coordinated bump lands — raise both caps together then.",
-      "matchPackageNames": ["phpunit/phpunit"],
-      "allowedVersions": "<11"
     }
   ]
 }
